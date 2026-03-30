@@ -1,0 +1,57 @@
+{
+  "global": {
+    "multi_gpu": true,
+    "validation": {
+       "validation_alpha1": 0.5,
+       "validation_alpha2": 0.2,
+       "softmax_para": [10]
+    },
+    "cluster_aggregation": "Cluster",
+    "experiment": "cifar100/4clusters",
+    "data_file": "CIFAR100",
+    "client_num": 80,
+    "cluster_num": 4,
+    "global_staleness": 80,
+    "model_file": "ResNet",
+    "batch_size": 128,
+    "loss": "cross_entropy",
+    "optimizer": {
+      "name": "SGD",
+      "weight_decay": 5e-4,
+      "momentum": 0.9,
+      "lr": 0.1
+    },
+    "policy": ["inference", "client_contrast", "self_just", "big_client"]
+  },
+  "server": {
+    "epochs": 1600,
+    "begin_adjustment_epoch": 800,
+    "adjustment_confidence_level_lst": [0.7, 0.7, 0.7],
+    "updater": {
+      "params": {
+        "a": 10,
+        "b": 5,
+        "alpha": 0.025,
+        "r" : 1
+      }
+    },
+    "updating_policy": "average",
+    "policy_para": 0
+  },
+  "client": {
+    "main_cluster_num": "follow",
+    "all_shards_num": [5, 10, 15, 20],
+    "epochs": 10,
+    "mu": 0.1
+  },
+  "cluster": {
+    "history_threshold": 0,
+    "epochs": 50,
+    "mu": 0,
+    "training_acc_bar": 0.9,
+    "accuracy_times_bar": 1
+  },
+  "justification": {
+    "Justification_protocol": "ByTrueDistribution"
+  }
+}

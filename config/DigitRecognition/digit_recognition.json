@@ -1,0 +1,52 @@
+{
+  "global": {
+    "multi_gpu": true,
+    "validation": {
+       "validation_alpha1": 0.9,
+       "validation_alpha2": 0,
+       "softmax_para": [5]
+    },
+    "experiment": "digit-recognition/test-4000epochs-100clients",
+    "client_num": 100,
+    "global_staleness": 200,
+    "model_file": "CNN2",
+    "batch_size": 128,
+    "loss": "cross_entropy",
+    "optimizer": {
+      "name": "Adam",
+      "weight_decay": 0.005,
+      "lr": 0.01
+    },
+    "policy": ["inference", "client_contrast", "big_client", "self_just"]
+  },
+  "server": {
+    "epochs": 4000,
+    "begin_adjustment_epoch": 2000,
+    "adjustment_confidence_level_lst": [0.7, 0.7, 0.7],
+    "updater": {
+      "params": {
+        "a": 10,
+        "b": 4,
+        "alpha": 0.1,
+        "r" : 1
+      }
+    },
+    "updating_policy": "average",
+    "policy_para": 0
+  },
+  "client": {
+    "main_cluster_num": "follow",
+    "all_shards_num": [5, 10, 15, 20],
+    "epochs": 5,
+    "mu": 0.1
+  },
+  "cluster": {
+    "epochs": 50,
+    "mu": 0,
+    "training_acc_bar": [0.5, 0.7, 0.5],
+    "accuracy_times_bar": [1,3,1]
+  },
+  "justification": {
+    "Justification_protocol": "ByTrueDistribution"
+  }
+}

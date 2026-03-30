@@ -1,0 +1,56 @@
+{
+  "global": {
+    "multi_gpu": true,
+    "validation": {
+       "validation_alpha1": 0.5,
+       "validation_alpha2": 0.25,
+       "softmax_para": [3]
+    },
+    "cluster_aggregation": "Cluster",
+    "experiment": "fmnist/2clusters",
+    "data_file": "FashionMNIST",
+    "client_num": 60,
+    "cluster_num": 3,
+    "global_staleness": 60,
+    "model_file": "CNN",
+    "batch_size": 128,
+    "loss": "cross_entropy",
+    "optimizer": {
+      "name": "Adam",
+      "weight_decay": 0.005,
+      "lr": 0.01
+    },
+    "policy": ["inference", "self_just", "client_contrast", "big_client"]
+  },
+  "server": {
+    "epochs": 1500,
+    "begin_adjustment_epoch": 750,
+    "adjustment_confidence_level_lst": [0.7, 0.7, 0.7],
+    "updater": {
+      "params": {
+        "a": 10,
+        "b": 5,
+        "alpha": 0.1,
+        "r" : 1
+      }
+    },
+    "updating_policy": "average",
+    "policy_para": 0
+  },
+  "client": {
+    "main_cluster_num": "follow",
+    "all_shards_num": [5, 10, 15, 20],
+    "epochs": 30,
+    "mu": 0.1
+  },
+  "cluster": {
+    "history_threshold": 0,
+    "epochs": 1,
+    "mu": 0,
+    "training_acc_bar": 0.6,
+    "accuracy_times_bar": 1
+  },
+  "justification": {
+    "Justification_protocol": "ByTrueDistribution"
+  }
+}
